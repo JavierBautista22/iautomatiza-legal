@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Términos y Privacidad — iautomatiza</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0b0e13;
+      --surface: #13181f;
+      --border: #1e2530;
+      --accent: #00e5ff;
+      --accent2: #7b61ff;
+      --text: #d4dce8;
+      --muted: #6b7a8d;
+      --heading: #f0f4fa;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    /* Background grid */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    header {
+      position: relative;
+      z-index: 1;
+      border-bottom: 1px solid var(--border);
+      padding: 36px 40px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: linear-gradient(135deg, rgba(0,229,255,0.04), rgba(123,97,255,0.04));
+    }
+
+    .logo-mark {
+      width: 44px;
+      height: 44px;
+      border: 1.5px solid var(--accent);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      color: var(--accent);
+      font-size: 18px;
+      letter-spacing: -1px;
+      box-shadow: 0 0 20px rgba(0,229,255,0.15);
+    }
+
+    .brand-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      color: var(--heading);
+      letter-spacing: -0.5px;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* Sidebar + content layout */
+    .layout {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    nav {
+      width: 240px;
+      flex-shrink: 0;
+      border-right: 1px solid var(--border);
+      padding: 40px 24px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    nav p {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    nav a {
+      display: block;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      padding: 7px 12px;
+      border-radius: 6px;
+      margin-bottom: 2px;
+      transition: all 0.2s;
+      border-left: 2px solid transparent;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+      background: rgba(0,229,255,0.05);
+      border-left-color: var(--accent);
+    }
+
+    nav .section-label {
+      margin-top: 24px;
+      margin-bottom: 8px;
+    }
+
+    main {
+      flex: 1;
+      padding: 60px 64px 100px;
+      max-width: 820px;
+    }
+
+    .page-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--heading);
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .page-title span {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .meta {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 56px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .doc-section {
+      margin-bottom: 64px;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .doc-section:nth-child(1) { animation-delay: 0.05s; }
+    .doc-section:nth-child(2) { animation-delay: 0.1s; }
+    .doc-section:nth-child(3) { animation-delay: 0.15s; }
+    .doc-section:nth-child(4) { animation-delay: 0.2s; }
+    .doc-section:nth-child(5) { animation-delay: 0.25s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(0,229,255,0.08);
+      border: 1px solid rgba(0,229,255,0.2);
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--heading);
+      letter-spacing: -0.5px;
+      margin-bottom: 16px;
+    }
+
+    h3 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--heading);
+      margin-top: 28px;
+      margin-bottom: 8px;
+    }
+
+    p {
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-bottom: 14px;
+    }
+
+    li {
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .highlight-box {
+      background: rgba(0,229,255,0.04);
+      border: 1px solid rgba(0,229,255,0.15);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin: 24px 0;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2), transparent);
+      opacity: 0.3;
+      margin: 64px 0;
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-top: 32px;
+    }
+
+    .contact-card p { margin-bottom: 6px; }
+    .contact-card a { color: var(--accent); text-decoration: none; }
+    .contact-card a:hover { text-decoration: underline; }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 24px 40px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 768px) {
+      nav { display: none; }
+      main { padding: 40px 24px 80px; }
+      .page-title { font-size: 30px; }
+      header { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo-mark">ia</div>
+  <div>
+    <div class="brand-name">iautomatiza</div>
+    <div class="brand-sub">Agencia de automatización</div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav>
+    <p>Contenido</p>
+    <span class="section-label" style="font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;padding:0 12px;display:block">Términos</span>
+    <a href="#terminos">Términos y Condiciones</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#pagos">Pagos</a>
+    <a href="#propiedad">Propiedad intelectual</a>
+    <a href="#limitaciones">Limitaciones</a>
+    <a href="#vigencia">Vigencia</a>
+
+    <span class="section-label" style="font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;padding:0 12px;display:block;margin-top:24px">Privacidad</span>
+    <a href="#privacidad">Política de Privacidad</a>
+    <a href="#datos">Datos que recopilamos</a>
+    <a href="#uso-datos">Uso de los datos</a>
+    <a href="#whatsapp">WhatsApp & Meta</a>
+    <a href="#derechos">Tus derechos</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <main>
+    <div class="page-title">Legal &<br /><span>Privacidad</span></div>
+    <div class="meta">Última actualización: Febrero 2026 &nbsp;·&nbsp; iautomatiza &nbsp;·&nbsp; Ixmiquilpan, Hidalgo, México</div>
+
+    <!-- ───── TÉRMINOS Y CONDICIONES ───── -->
+    <div class="doc-section" id="terminos">
+      <div class="section-tag">01 — Términos</div>
+      <h2>Términos y Condiciones</h2>
+      <p>Al contratar los servicios de <strong>iautomatiza</strong>, usted acepta los presentes términos y condiciones. Le pedimos que los lea detenidamente antes de iniciar cualquier proyecto.</p>
+      <p>iautomatiza es una agencia de automatización de procesos empresariales con sede en Ixmiquilpan, Hidalgo, México, especializada en chatbots de WhatsApp, integraciones y flujos de trabajo automatizados para negocios locales.</p>
+    </div>
+
+    <div class="doc-section" id="servicios">
+      <h3>Servicios ofrecidos</h3>
+      <p>iautomatiza presta los siguientes servicios a sus clientes:</p>
+      <ul>
+        <li>Desarrollo e implementación de chatbots de WhatsApp Business</li>
+        <li>Automatización de procesos internos y flujos de trabajo</li>
+        <li>Integraciones entre plataformas y sistemas externos</li>
+        <li>Configuración y administración de sistemas de pedidos automatizados</li>
+        <li>Mantenimiento mensual de los sistemas implementados</li>
+        <li>Consultoría en automatización para pequeñas y medianas empresas</li>
+      </ul>
+
+      <h3>Relación contractual</h3>
+      <p>Cada proyecto inicia con un acuerdo escrito o digital que establece el alcance, costo y tiempos de entrega. iautomatiza no se responsabiliza por expectativas que no hayan sido establecidas expresamente en dicho acuerdo.</p>
+
+      <h3>Responsabilidades del cliente</h3>
+      <ul>
+        <li>Proporcionar acceso a las plataformas y cuentas necesarias para la implementación</li>
+        <li>Cumplir con los Términos de Uso de WhatsApp Business y Meta</li>
+        <li>No utilizar los sistemas entregados para enviar spam, contenido engañoso o mensajes no solicitados masivos</li>
+        <li>Mantener actualizados los datos de contacto y de facturación</li>
+      </ul>
+    </div>
+
+    <div class="doc-section" id="pagos">
+      <h3 id="pagos">Pagos y facturación</h3>
+      <p>Los precios de los proyectos se establecen de forma individual según el alcance acordado. Como referencia general:</p>
+      <ul>
+        <li>Los servicios de configuración inicial requieren un pago único acordado previo al inicio del proyecto</li>
+        <li>El mantenimiento mensual se factura de forma recurrente, con cobro al inicio de cada ciclo</li>
+        <li>Los pagos son no reembolsables una vez iniciado el desarrollo, salvo incumplimiento documentado por parte de iautomatiza</li>
+      </ul>
+      <p>El retraso en el pago de servicios mensuales podrá resultar en la suspensión temporal del servicio hasta regularizar el adeudo.</p>
+    </div>
+
+    <div class="doc-section" id="propiedad">
+      <h3>Propiedad intelectual</h3>
+      <p>Al concluir el pago total del proyecto, el cliente adquiere los derechos de uso del sistema entregado. iautomatiza se reserva el derecho de utilizar el proyecto como caso de estudio (sin revelar datos confidenciales) para fines de portafolio y marketing, salvo acuerdo contrario por escrito.</p>
+      <p>Las plantillas, flujos base, y metodologías utilizadas por iautomatiza para el desarrollo siguen siendo propiedad intelectual de la agencia.</p>
+    </div>
+
+    <div class="doc-section" id="limitaciones">
+      <h3>Limitaciones de responsabilidad</h3>
+      <div class="highlight-box">
+        <p>iautomatiza no garantiza resultados específicos de negocio (incremento en ventas, retención de clientes, etc.) derivados del uso de las automatizaciones. Los sistemas son herramientas que dependen del uso correcto por parte del cliente.</p>
+      </div>
+      <p>iautomatiza no es responsable de interrupciones de servicio causadas por terceros como Meta (WhatsApp), proveedores de hosting, o plataformas de automatización (Make, N8N, Botpress, etc.).</p>
+    </div>
+
+    <div class="doc-section" id="vigencia">
+      <h3>Vigencia y modificaciones</h3>
+      <p>Estos términos están vigentes desde febrero de 2026. iautomatiza se reserva el derecho de modificarlos con previo aviso de 15 días naturales a sus clientes activos. El uso continuo de los servicios tras la modificación implica aceptación de los nuevos términos.</p>
+      <p>La ley aplicable es la de los Estados Unidos Mexicanos, y cualquier controversia se resolverá en los tribunales competentes del Estado de Hidalgo.</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ───── POLÍTICA DE PRIVACIDAD ───── -->
+    <div class="doc-section" id="privacidad">
+      <div class="section-tag">02 — Privacidad</div>
+      <h2>Política de Privacidad</h2>
+      <p>En <strong>iautomatiza</strong> tomamos muy en serio la privacidad de nuestros clientes y de los usuarios finales que interactúan con los sistemas que desarrollamos. Esta política describe cómo recopilamos, usamos y protegemos la información personal.</p>
+    </div>
+
+    <div class="doc-section" id="datos">
+      <h3>Datos que recopilamos</h3>
+      <p>Durante la prestación de nuestros servicios podemos recopilar los siguientes tipos de información:</p>
+      <ul>
+        <li><strong>Datos del cliente:</strong> nombre, correo electrónico, número telefónico, nombre del negocio y datos de facturación</li>
+        <li><strong>Datos de acceso:</strong> credenciales o tokens de acceso a plataformas necesarias para el desarrollo (manejados de forma confidencial)</li>
+        <li><strong>Datos de usuarios finales:</strong> información que los clientes finales proporcionan al interactuar con los chatbots (nombre, número de teléfono, historial de conversaciones, pedidos). Estos datos son propiedad del cliente contratante</li>
+        <li><strong>Datos técnicos:</strong> logs de funcionamiento del sistema para diagnóstico y mejora del servicio</li>
+      </ul>
+    </div>
+
+    <div class="doc-section" id="uso-datos">
+      <h3>Cómo usamos los datos</h3>
+      <p>La información recopilada se utiliza exclusivamente para:</p>
+      <ul>
+        <li>Desarrollar, configurar y mantener los sistemas contratados</li>
+        <li>Brindar soporte técnico y resolver incidencias</li>
+        <li>Emitir facturas y gestionar pagos</li>
+        <li>Mejorar la calidad de nuestros servicios</li>
+        <li>Cumplir con obligaciones legales aplicables en México</li>
+      </ul>
+      <p>iautomatiza <strong>no vende, comparte ni transfiere</strong> datos personales a terceros con fines comerciales, salvo obligación legal.</p>
+
+      <h3>Almacenamiento y seguridad</h3>
+      <p>Los datos se almacenan en servidores con acceso restringido y controles de seguridad. Se emplean conexiones cifradas (HTTPS) en todos los sistemas. Los datos de acceso de los clientes se eliminan de nuestros registros una vez concluido el proyecto, salvo que el mantenimiento continuo lo requiera.</p>
+    </div>
+
+    <div class="doc-section" id="whatsapp">
+      <h3>WhatsApp, Meta y plataformas de terceros</h3>
+      <p>Los sistemas de automatización de WhatsApp desarrollados por iautomatiza operan bajo la API de WhatsApp Business de Meta. Al usar estos sistemas, el cliente y sus usuarios finales también están sujetos a las políticas de Meta:</p>
+      <ul>
+        <li><a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" style="color:var(--accent)">Política de privacidad de WhatsApp</a></li>
+        <li><a href="https://www.facebook.com/privacy/policy/" target="_blank" style="color:var(--accent)">Política de privacidad de Meta</a></li>
+      </ul>
+      <p>iautomatiza actúa como proveedor de tecnología y no como controlador de datos de Meta. El cliente es responsable de informar a sus usuarios finales sobre el uso de WhatsApp y sus políticas asociadas.</p>
+
+      <div class="highlight-box">
+        <p><strong>Importante:</strong> Los sistemas desarrollados por iautomatiza no deben utilizarse para el envío masivo de mensajes no solicitados (spam) ni para prácticas que violen las políticas de uso de WhatsApp Business. El incumplimiento puede resultar en la suspensión de la cuenta de WhatsApp del cliente por parte de Meta.</p>
+      </div>
+    </div>
+
+    <div class="doc-section" id="derechos">
+      <h3>Tus derechos sobre tus datos</h3>
+      <p>De acuerdo con la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP) de México, usted tiene derecho a:</p>
+      <ul>
+        <li><strong>Acceso:</strong> conocer qué datos personales tenemos sobre usted</li>
+        <li><strong>Rectificación:</strong> solicitar la corrección de datos inexactos</li>
+        <li><strong>Cancelación:</strong> solicitar la eliminación de sus datos de nuestros registros</li>
+        <li><strong>Oposición:</strong> oponerse al tratamiento de sus datos para fines específicos</li>
+      </ul>
+      <p>Para ejercer cualquiera de estos derechos, puede contactarnos directamente a través de los medios indicados a continuación.</p>
+
+      <h3>Cookies y rastreo web</h3>
+      <p>Este sitio web no utiliza cookies de rastreo ni herramientas de analítica de terceros. Es un sitio de información estática sin recopilación de datos de navegación.</p>
+    </div>
+
+    <div class="doc-section" id="contacto">
+      <h3>Contacto</h3>
+      <p>Para cualquier pregunta sobre estos términos o sobre el manejo de tus datos personales, puedes contactarnos:</p>
+      <div class="contact-card">
+        <p><strong style="color:var(--heading)">iautomatiza</strong></p>
+        <p>Ixmiquilpan, Hidalgo, México</p>
+        <p>WhatsApp / Consultas: <a href="https://wa.me/527711234567">a través de WhatsApp</a></p>
+        <p>Instagram: <a href="https://instagram.com/iautomatiza" target="_blank">@iautomatiza</a></p>
+        <p style="margin-top:14px;font-size:12px;color:var(--muted)">Nos comprometemos a responder en un plazo máximo de 5 días hábiles.</p>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<footer>
+  © 2026 iautomatiza · Todos los derechos reservados · Ixmiquilpan, Hidalgo, México
+</footer>
+
+</body>
+</html>
